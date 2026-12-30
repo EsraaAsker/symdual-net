@@ -11,5 +11,5 @@ def dev():
     for i in range(5):V|={int(t.split('/')[0].split('_')[1]) for t in json.load(open(W+f'data/subject_independent_fold{i}.json'))['inner_val']}
     return V
 V=dev();U=np.unique(S['kp']);m=np.isin(U,list(V));a=T('kp',[net('kp',SYM,s,LO) for s in SD]);t=T('kp',[tree('kp',s,LO) for s in SD]);Z=[]
-for n,q in(('development patients',m),('other patients',~m)):Z.append(dict(group=n,n=int(q.sum()),sym=one(a[:,q])['BA'],trees=one(t[:,q])['BA'],**diff(a[:,q],t[:,q])))
+for n,q in(('development patients',m),('other patients',~m)):Z.append(dict(group=n,sym=one(a[:,q])['BA'],trees=one(t[:,q])['BA'],**diff(a[:,q],t[:,q])))
 Z=pd.DataFrame(Z);Z.to_csv('results_v5/e7_groups.csv',index=False);print(Z.round(2).to_string())
