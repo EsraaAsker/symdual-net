@@ -43,6 +43,7 @@ The plan was written before the runs (`scripts/v5/PROTOCOL.md`); every departure
 |---|---|---|
 | Trees on all three datasets | `trees5.py`, `treerows.py`, `treefold.py`, `e1.py` | `e1_trees.csv`, `tree_folds.csv`, `tree_rows.csv` |
 | Networks with equal inputs, both leg orders and tuning | `tall5.py ... --dev`, `select5.py`, `tall5.py`, `e2.py`, `rgroup.py` | `e2_*.csv`, `review_groups_strengthened.csv` |
+| Decisions that differ between two training seeds | `seedref.py` | `seed_disagreement.csv` |
 | Separate encoders with the invariance kept | `tall5.py`, `e3.py` | `e3_separate_invariant.csv` |
 | GAITEX without the forefoot unit | `gxexc.py`, `tall5.py`, `e4.py` | `e4_no_forefoot.csv` |
 | Sensor placement and missing units | `e5.py`, `e5s.py`, `fig5new.py` | `e5_*.csv` |
@@ -51,7 +52,7 @@ The plan was written before the runs (`scripts/v5/PROTOCOL.md`); every departure
 | Passing on uncertain repetitions | `e8.py`, `rtrees_wt.py` | `e8_referral.csv`, `review_trees_weight_transfer.csv` |
 | Training across datasets | `../common_build.py`, `tall6.py`, `ana6.py cm` | `transfer.csv`, `merge_boot.csv` |
 
-`check5.py` computes the main values again with separate code, and `inv5.py` tests the invariance of the trained networks.
+`check5.py` and `check6.py` compute the main values again with separate code, and `inv5.py` tests the invariance of the trained networks.
 
 KneE-PAD stores the right leg first; PHYTMO and GAITEX store the left leg first. In the experiments within one dataset the order makes no difference to what is learned, because one fixed leg is reflected and the output is averaged over both orders. For training across datasets the left leg is placed first in all three (`data/cm2.npz`). An earlier run without this step is kept in `out4/transfer.csv` and `out4/merge_boot.csv` for the record and is not reported.
 
