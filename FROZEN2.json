@@ -1,0 +1,31 @@
+{
+ "fixed_before_scoring": "2026-12-27",
+ "architecture": "sym+noctx+dual (SymDual-Net): shared limb encoder, leg-exchange averaging in both paths, between-leg difference, posture channels, distribution path with own heads and loss, per-path gradient clipping; output = mean of the two paths",
+ "chosen_on": "inner-validation patients of KneE-PAD, folds 0-4 (seed 1 of folds 0-2 for the last step)",
+ "rejected_on_validation": [
+  "session set module trained jointly (sym) and in a second stage (ctx2, ctx3)",
+  "algebraic invariants instead of averaging (alg)",
+  "distribution features concatenated before the heads (dist)",
+  "joint gradient clipping"
+ ],
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "epochs": {
+  "kp": 40,
+  "gx": 40,
+  "ph": 20
+ },
+ "epochs_note": "PHYTMO has three times as many repetitions; 20 epochs give a similar number of updates; applies to every network",
+ "combined_model_new_people": "0.5 network (mean of 3 seeds) + 0.5 trees",
+ "combined_model_known_people": [
+  "0.5 network + 0.5 trees",
+  "mean of network, trees and original network"
+ ],
+ "kneepad_test_note": "KneE-PAD test sets were scored once in an earlier round with an earlier architecture; this is the second evaluation",
+ "external": "PHYTMO and GAITEX participant folds g0-g4 not scored before; GAITEX d0-d2 validation groups were used to check the session module",
+ "addendum": "After freezing, tall.py received one line that removes the sEMG channel for the inertial-only ablation (+noemg), which otherwise failed with a shape error. No other run is affected. sha256 7d40f3ce115bf0198f7754dc6ebc8d8f02da23d67a47b26cb27a54caa34191e1",
+ "addendum2": "Added after the first scoring, as a control and not to select a model: the five published networks trained with random exchange of the legs (+mirror), seed 1. sha256 of tall.py bc1aa18587744bd1bf88a5a2a24698a971a611622bde83267c4f52dfbb256a5d"
+}

@@ -1,0 +1,310 @@
+table,ds,model,comparator,exercise,dBA,lo,hi
+new,kp,SymDual-Net single,fcn single,,6.43,4.01,8.87
+new,kp,SymDual-Net single,fcn single,0.0,4.8,0.92,8.64
+new,kp,SymDual-Net single,fcn single,1.0,7.96,2.76,13.88
+new,kp,SymDual-Net single,fcn+mirror single,,3.98,1.79,6.51
+new,kp,SymDual-Net single,fcn+mirror single,0.0,5.37,2.04,8.73
+new,kp,SymDual-Net single,fcn+mirror single,1.0,2.16,-1.54,6.94
+new,kp,fcn+mirror single,fcn single,,2.45,0.22,4.59
+new,kp,fcn+mirror single,fcn single,0.0,-0.57,-3.77,2.59
+new,kp,fcn+mirror single,fcn single,1.0,5.8,2.81,9.09
+new,kp,SymDual-Net,fcn,,6.25,3.17,9.22
+new,kp,SymDual-Net,fcn,0.0,5.31,0.83,10.05
+new,kp,SymDual-Net,fcn,1.0,6.6,0.86,13.0
+new,kp,SymDual-Net single,unitcnn single,,8.07,5.45,10.88
+new,kp,SymDual-Net single,unitcnn single,0.0,10.21,6.88,13.8
+new,kp,SymDual-Net single,unitcnn single,1.0,5.9,2.16,10.18
+new,kp,SymDual-Net single,unitcnn+mirror single,,6.44,4.31,8.89
+new,kp,SymDual-Net single,unitcnn+mirror single,0.0,10.07,6.83,13.61
+new,kp,SymDual-Net single,unitcnn+mirror single,1.0,1.25,-1.21,3.84
+new,kp,unitcnn+mirror single,unitcnn single,,1.64,-0.11,3.56
+new,kp,unitcnn+mirror single,unitcnn single,0.0,0.14,-2.36,2.79
+new,kp,unitcnn+mirror single,unitcnn single,1.0,4.65,1.95,7.9
+new,kp,SymDual-Net,unitcnn,,8.2,5.18,11.26
+new,kp,SymDual-Net,unitcnn,0.0,10.29,6.88,13.99
+new,kp,SymDual-Net,unitcnn,1.0,6.19,1.85,10.91
+new,kp,SymDual-Net single,cnnbilstm single,,5.77,3.48,8.13
+new,kp,SymDual-Net single,cnnbilstm single,0.0,7.77,4.6,11.0
+new,kp,SymDual-Net single,cnnbilstm single,1.0,3.67,0.55,7.01
+new,kp,SymDual-Net single,cnnbilstm+mirror single,,4.71,2.31,7.46
+new,kp,SymDual-Net single,cnnbilstm+mirror single,0.0,7.59,3.7,11.81
+new,kp,SymDual-Net single,cnnbilstm+mirror single,1.0,1.71,-1.64,5.77
+new,kp,cnnbilstm+mirror single,cnnbilstm single,,1.05,-1.7,3.55
+new,kp,cnnbilstm+mirror single,cnnbilstm single,0.0,0.18,-3.49,3.31
+new,kp,cnnbilstm+mirror single,cnnbilstm single,1.0,1.95,-2.02,5.39
+new,kp,SymDual-Net,cnnbilstm,,5.09,2.61,7.54
+new,kp,SymDual-Net,cnnbilstm,0.0,7.56,3.91,11.27
+new,kp,SymDual-Net,cnnbilstm,1.0,1.91,-1.71,5.71
+new,kp,SymDual-Net single,gru single,,10.84,7.81,14.11
+new,kp,SymDual-Net single,gru single,0.0,14.41,9.33,19.59
+new,kp,SymDual-Net single,gru single,1.0,7.86,3.54,12.48
+new,kp,SymDual-Net single,gru+mirror single,,11.0,8.1,14.31
+new,kp,SymDual-Net single,gru+mirror single,0.0,15.08,10.28,20.39
+new,kp,SymDual-Net single,gru+mirror single,1.0,6.84,3.15,10.76
+new,kp,gru+mirror single,gru single,,-0.16,-3.01,2.69
+new,kp,gru+mirror single,gru single,0.0,-0.67,-5.27,4.01
+new,kp,gru+mirror single,gru single,1.0,1.02,-1.95,4.33
+new,kp,SymDual-Net,gru,,8.62,5.38,12.11
+new,kp,SymDual-Net,gru,0.0,12.36,6.65,18.5
+new,kp,SymDual-Net,gru,1.0,5.25,0.85,10.0
+new,kp,SymDual-Net single,tf single,,10.13,7.91,12.27
+new,kp,SymDual-Net single,tf single,0.0,11.91,8.19,15.51
+new,kp,SymDual-Net single,tf single,1.0,9.65,5.86,13.71
+new,kp,SymDual-Net single,tf+mirror single,,6.51,4.15,8.87
+new,kp,SymDual-Net single,tf+mirror single,0.0,8.87,4.74,12.95
+new,kp,SymDual-Net single,tf+mirror single,1.0,4.65,1.07,8.76
+new,kp,tf+mirror single,tf single,,3.63,1.61,5.75
+new,kp,tf+mirror single,tf single,0.0,3.04,-0.31,6.35
+new,kp,tf+mirror single,tf single,1.0,5.0,1.81,8.57
+new,kp,SymDual-Net,tf,,7.02,4.43,9.6
+new,kp,SymDual-Net,tf,0.0,9.17,4.96,13.54
+new,kp,SymDual-Net,tf,1.0,6.03,1.72,10.81
+new,kp,SymDual-Net,temporal path,,-0.23,-1.88,1.47
+new,kp,SymDual-Net,temporal path,0.0,1.06,-1.27,3.37
+new,kp,SymDual-Net,temporal path,1.0,-2.69,-5.03,-0.39
+new,kp,SymDual-Net,distribution path,,3.81,1.67,6.03
+new,kp,SymDual-Net,distribution path,0.0,3.09,0.29,6.09
+new,kp,SymDual-Net,distribution path,1.0,5.08,2.18,8.22
+ablation,kp,full single,no invariance single,,0.11,-1.26,1.33
+ablation,kp,full single,no invariance single,0.0,0.86,-1.02,2.53
+ablation,kp,full single,no invariance single,1.0,-0.93,-3.22,1.24
+ablation,kp,full single,no weight sharing single,,3.83,1.56,6.08
+ablation,kp,full single,no weight sharing single,0.0,4.2,1.3,7.29
+ablation,kp,full single,no weight sharing single,1.0,4.52,1.29,8.14
+ablation,kp,full single,no between-leg difference single,,1.33,-0.1,2.62
+ablation,kp,full single,no between-leg difference single,0.0,1.38,-0.47,3.11
+ablation,kp,full single,no between-leg difference single,1.0,0.82,-1.22,2.92
+ablation,kp,full single,no posture signals single,,0.02,-1.26,1.19
+ablation,kp,full single,no posture signals single,0.0,-0.67,-2.48,1.13
+ablation,kp,full single,no posture signals single,1.0,0.56,-1.05,2.17
+ablation,kp,full single,inertial only single,,2.41,0.26,4.69
+ablation,kp,full single,inertial only single,0.0,2.22,-0.53,4.99
+ablation,kp,full single,inertial only single,1.0,3.73,-0.3,7.96
+ablation,kp,full single,sEMG only single,,7.96,4.65,11.21
+ablation,kp,full single,sEMG only single,0.0,7.74,3.63,12.18
+ablation,kp,full single,sEMG only single,1.0,9.15,3.33,14.72
+ablation,kp,full single,temporal path only single,,1.07,-0.17,2.18
+ablation,kp,full single,temporal path only single,0.0,1.67,-0.04,3.32
+ablation,kp,full single,temporal path only single,1.0,-0.22,-2.71,2.27
+ablation,kp,full single,distribution path only single,,4.31,2.24,6.46
+ablation,kp,full single,distribution path only single,0.0,3.36,0.81,6.02
+ablation,kp,full single,distribution path only single,1.0,5.85,3.38,8.56
+new,ph,SymDual-Net single,fcn single,,2.29,0.65,3.96
+new,ph,SymDual-Net single,fcn single,0.0,7.49,2.49,11.97
+new,ph,SymDual-Net single,fcn single,1.0,0.57,-0.84,2.02
+new,ph,SymDual-Net single,fcn+mirror single,,2.04,0.61,3.37
+new,ph,SymDual-Net single,fcn+mirror single,0.0,6.96,2.56,10.8
+new,ph,SymDual-Net single,fcn+mirror single,1.0,0.33,-0.93,1.64
+new,ph,fcn+mirror single,fcn single,,0.25,-0.49,1.11
+new,ph,fcn+mirror single,fcn single,0.0,0.53,-0.97,2.16
+new,ph,fcn+mirror single,fcn single,1.0,0.24,-0.59,1.28
+new,ph,SymDual-Net,fcn,,2.73,1.22,4.25
+new,ph,SymDual-Net,fcn,0.0,7.92,2.93,12.43
+new,ph,SymDual-Net,fcn,1.0,1.02,-0.23,2.28
+new,ph,SymDual-Net single,unitcnn single,,0.59,-0.4,1.54
+new,ph,SymDual-Net single,unitcnn single,0.0,0.54,-0.85,2.08
+new,ph,SymDual-Net single,unitcnn single,1.0,0.57,-0.6,1.65
+new,ph,SymDual-Net single,unitcnn+mirror single,,0.66,-0.47,1.71
+new,ph,SymDual-Net single,unitcnn+mirror single,0.0,1.02,-0.61,2.84
+new,ph,SymDual-Net single,unitcnn+mirror single,1.0,0.41,-0.9,1.6
+new,ph,unitcnn+mirror single,unitcnn single,,-0.07,-0.73,0.62
+new,ph,unitcnn+mirror single,unitcnn single,0.0,-0.48,-1.84,0.74
+new,ph,unitcnn+mirror single,unitcnn single,1.0,0.16,-0.5,0.88
+new,ph,SymDual-Net,unitcnn,,0.81,-0.08,1.66
+new,ph,SymDual-Net,unitcnn,0.0,0.44,-1.24,2.11
+new,ph,SymDual-Net,unitcnn,1.0,0.94,-0.18,1.87
+new,ph,SymDual-Net single,cnnbilstm single,,0.57,-0.17,1.39
+new,ph,SymDual-Net single,cnnbilstm single,0.0,0.26,-2.28,2.84
+new,ph,SymDual-Net single,cnnbilstm single,1.0,0.77,-0.13,1.7
+new,ph,SymDual-Net single,cnnbilstm+mirror single,,1.08,0.31,1.9
+new,ph,SymDual-Net single,cnnbilstm+mirror single,0.0,0.81,-1.74,3.67
+new,ph,SymDual-Net single,cnnbilstm+mirror single,1.0,1.28,0.31,2.26
+new,ph,cnnbilstm+mirror single,cnnbilstm single,,-0.51,-1.26,0.17
+new,ph,cnnbilstm+mirror single,cnnbilstm single,0.0,-0.54,-1.88,0.69
+new,ph,cnnbilstm+mirror single,cnnbilstm single,1.0,-0.52,-1.53,0.38
+new,ph,SymDual-Net,cnnbilstm,,0.21,-0.59,1.05
+new,ph,SymDual-Net,cnnbilstm,0.0,-0.86,-4.01,2.01
+new,ph,SymDual-Net,cnnbilstm,1.0,0.69,-0.08,1.4
+new,ph,SymDual-Net single,gru single,,0.69,-0.32,1.82
+new,ph,SymDual-Net single,gru single,0.0,0.73,-1.65,3.17
+new,ph,SymDual-Net single,gru single,1.0,0.75,-0.56,2.05
+new,ph,SymDual-Net single,gru+mirror single,,0.71,-0.47,1.7
+new,ph,SymDual-Net single,gru+mirror single,0.0,-0.5,-2.62,1.52
+new,ph,SymDual-Net single,gru+mirror single,1.0,1.2,-0.11,2.49
+new,ph,gru+mirror single,gru single,,-0.02,-0.99,0.96
+new,ph,gru+mirror single,gru single,0.0,1.23,-0.31,2.87
+new,ph,gru+mirror single,gru single,1.0,-0.45,-1.87,0.96
+new,ph,SymDual-Net,gru,,0.56,-0.32,1.52
+new,ph,SymDual-Net,gru,0.0,0.57,-1.84,2.88
+new,ph,SymDual-Net,gru,1.0,0.61,-0.42,1.51
+new,ph,SymDual-Net single,tf single,,1.05,-0.12,2.09
+new,ph,SymDual-Net single,tf single,0.0,0.13,-2.3,2.88
+new,ph,SymDual-Net single,tf single,1.0,1.42,0.17,2.64
+new,ph,SymDual-Net single,tf+mirror single,,1.4,0.42,2.35
+new,ph,SymDual-Net single,tf+mirror single,0.0,0.29,-1.72,2.68
+new,ph,SymDual-Net single,tf+mirror single,1.0,1.82,0.91,2.71
+new,ph,tf+mirror single,tf single,,-0.35,-1.06,0.33
+new,ph,tf+mirror single,tf single,0.0,-0.16,-1.24,0.89
+new,ph,tf+mirror single,tf single,1.0,-0.41,-1.27,0.49
+new,ph,SymDual-Net,tf,,0.45,-0.93,1.55
+new,ph,SymDual-Net,tf,0.0,-0.85,-3.34,2.01
+new,ph,SymDual-Net,tf,1.0,0.94,-0.47,2.13
+new,ph,SymDual-Net,temporal path,,0.97,-0.04,2.1
+new,ph,SymDual-Net,temporal path,0.0,-0.29,-2.83,1.65
+new,ph,SymDual-Net,temporal path,1.0,1.43,0.59,2.6
+new,ph,SymDual-Net,distribution path,,1.04,0.3,1.91
+new,ph,SymDual-Net,distribution path,0.0,3.23,0.61,6.62
+new,ph,SymDual-Net,distribution path,1.0,0.28,-0.21,0.89
+ablation,ph,full single,no invariance single,,0.41,-0.49,1.5
+ablation,ph,full single,no invariance single,0.0,0.55,-0.89,2.31
+ablation,ph,full single,no invariance single,1.0,0.37,-0.58,1.37
+ablation,ph,full single,temporal path only single,,0.78,0.29,1.34
+ablation,ph,full single,temporal path only single,0.0,0.07,-1.14,1.26
+ablation,ph,full single,temporal path only single,1.0,1.0,0.46,1.62
+ablation,ph,full single,distribution path only single,,0.67,-0.32,1.69
+ablation,ph,full single,distribution path only single,0.0,2.99,0.59,6.27
+ablation,ph,full single,distribution path only single,1.0,-0.12,-0.96,0.69
+new,gx,SymDual-Net single,fcn single,,0.58,-0.59,2.06
+new,gx,SymDual-Net single,fcn single,0.0,1.95,-0.26,4.76
+new,gx,SymDual-Net single,fcn single,1.0,-0.86,-1.85,0.18
+new,gx,SymDual-Net single,fcn+mirror single,,1.26,0.4,2.22
+new,gx,SymDual-Net single,fcn+mirror single,0.0,2.27,0.96,3.81
+new,gx,SymDual-Net single,fcn+mirror single,1.0,0.19,-1.14,1.85
+new,gx,fcn+mirror single,fcn single,,-0.68,-1.81,0.54
+new,gx,fcn+mirror single,fcn single,0.0,-0.32,-2.14,1.64
+new,gx,fcn+mirror single,fcn single,1.0,-1.04,-2.33,-0.13
+new,gx,SymDual-Net,fcn,,0.54,-0.37,1.64
+new,gx,SymDual-Net,fcn,0.0,1.75,-0.09,4.08
+new,gx,SymDual-Net,fcn,1.0,-0.73,-1.83,0.37
+new,gx,SymDual-Net single,unitcnn single,,2.0,0.01,4.37
+new,gx,SymDual-Net single,unitcnn single,0.0,4.27,0.43,8.98
+new,gx,SymDual-Net single,unitcnn single,1.0,-0.4,-1.44,0.5
+new,gx,SymDual-Net single,unitcnn+mirror single,,1.75,0.28,3.35
+new,gx,SymDual-Net single,unitcnn+mirror single,0.0,3.32,1.17,5.94
+new,gx,SymDual-Net single,unitcnn+mirror single,1.0,0.09,-1.29,1.14
+new,gx,unitcnn+mirror single,unitcnn single,,0.25,-0.83,1.4
+new,gx,unitcnn+mirror single,unitcnn single,0.0,0.96,-1.05,3.42
+new,gx,unitcnn+mirror single,unitcnn single,1.0,-0.49,-1.46,0.46
+new,gx,SymDual-Net,unitcnn,,1.65,-0.41,4.2
+new,gx,SymDual-Net,unitcnn,0.0,3.92,-0.09,9.03
+new,gx,SymDual-Net,unitcnn,1.0,-0.73,-2.0,0.46
+new,gx,SymDual-Net single,cnnbilstm single,,1.31,-0.17,3.04
+new,gx,SymDual-Net single,cnnbilstm single,0.0,3.26,0.29,6.93
+new,gx,SymDual-Net single,cnnbilstm single,1.0,-0.73,-1.6,0.06
+new,gx,SymDual-Net single,cnnbilstm+mirror single,,1.94,0.49,3.74
+new,gx,SymDual-Net single,cnnbilstm+mirror single,0.0,3.79,1.17,7.17
+new,gx,SymDual-Net single,cnnbilstm+mirror single,1.0,0.0,-0.61,0.73
+new,gx,cnnbilstm+mirror single,cnnbilstm single,,-0.63,-2.19,1.03
+new,gx,cnnbilstm+mirror single,cnnbilstm single,0.0,-0.53,-3.31,2.47
+new,gx,cnnbilstm+mirror single,cnnbilstm single,1.0,-0.73,-1.7,0.09
+new,gx,SymDual-Net,cnnbilstm,,1.07,-0.3,2.64
+new,gx,SymDual-Net,cnnbilstm,0.0,2.53,-0.18,5.93
+new,gx,SymDual-Net,cnnbilstm,1.0,-0.46,-1.55,0.55
+new,gx,SymDual-Net single,gru single,,5.81,2.82,9.38
+new,gx,SymDual-Net single,gru single,0.0,5.64,1.46,11.57
+new,gx,SymDual-Net single,gru single,1.0,5.99,2.18,10.47
+new,gx,SymDual-Net single,gru+mirror single,,4.77,2.43,7.53
+new,gx,SymDual-Net single,gru+mirror single,0.0,5.47,1.66,10.53
+new,gx,SymDual-Net single,gru+mirror single,1.0,4.03,1.04,7.92
+new,gx,gru+mirror single,gru single,,1.04,-1.07,3.31
+new,gx,gru+mirror single,gru single,0.0,0.17,-3.89,4.1
+new,gx,gru+mirror single,gru single,1.0,1.96,-0.61,4.54
+new,gx,SymDual-Net,gru,,4.96,1.84,8.86
+new,gx,SymDual-Net,gru,0.0,4.45,0.26,10.68
+new,gx,SymDual-Net,gru,1.0,5.5,1.48,10.2
+new,gx,SymDual-Net single,tf single,,1.71,0.05,3.89
+new,gx,SymDual-Net single,tf single,0.0,3.49,0.41,7.49
+new,gx,SymDual-Net single,tf single,1.0,-0.16,-1.05,0.7
+new,gx,SymDual-Net single,tf+mirror single,,1.22,0.12,2.9
+new,gx,SymDual-Net single,tf+mirror single,0.0,2.24,-0.0,5.9
+new,gx,SymDual-Net single,tf+mirror single,1.0,0.15,-0.58,1.11
+new,gx,tf+mirror single,tf single,,0.49,-0.5,1.51
+new,gx,tf+mirror single,tf single,0.0,1.25,-0.06,3.04
+new,gx,tf+mirror single,tf single,1.0,-0.31,-1.71,0.86
+new,gx,SymDual-Net,tf,,1.07,-0.59,3.37
+new,gx,SymDual-Net,tf,0.0,2.35,-0.44,6.84
+new,gx,SymDual-Net,tf,1.0,-0.28,-1.51,0.91
+new,gx,SymDual-Net,temporal path,,0.23,-0.18,0.68
+new,gx,SymDual-Net,temporal path,0.0,0.53,0.09,1.23
+new,gx,SymDual-Net,temporal path,1.0,-0.09,-0.63,0.46
+new,gx,SymDual-Net,distribution path,,0.67,0.04,1.34
+new,gx,SymDual-Net,distribution path,0.0,0.17,-0.7,1.14
+new,gx,SymDual-Net,distribution path,1.0,1.19,0.09,2.56
+ablation,gx,full single,no invariance single,,0.6,-0.07,1.4
+ablation,gx,full single,no invariance single,0.0,0.55,-0.18,1.57
+ablation,gx,full single,no invariance single,1.0,0.65,-0.06,1.42
+ablation,gx,full single,temporal path only single,,0.37,-0.03,0.74
+ablation,gx,full single,temporal path only single,0.0,0.53,0.03,1.03
+ablation,gx,full single,temporal path only single,1.0,0.21,-0.31,0.75
+ablation,gx,full single,distribution path only single,,1.04,0.28,1.85
+ablation,gx,full single,distribution path only single,0.0,0.7,-0.18,1.8
+ablation,gx,full single,distribution path only single,1.0,1.41,0.18,2.96
+new,kp,SymDual-Net single,MS-CNN-Transformer single,,10.99,8.46,13.59
+new,kp,SymDual-Net single,MS-CNN-Transformer single,0.0,6.32,2.41,10.84
+new,kp,SymDual-Net single,MS-CNN-Transformer single,1.0,17.25,11.56,23.54
+new,kp,SymDual-Net,MS-CNN-Transformer,,9.12,5.97,12.48
+new,kp,SymDual-Net,MS-CNN-Transformer,0.0,4.8,-0.25,10.44
+new,kp,SymDual-Net,MS-CNN-Transformer,1.0,14.86,7.84,22.45
+new,kp,SymDual-Net + trees,fcn,,7.57,4.37,10.84
+new,kp,SymDual-Net + trees,fcn,0.0,7.42,2.75,12.4
+new,kp,SymDual-Net + trees,fcn,1.0,7.32,1.47,13.72
+new,kp,SymDual-Net + trees,unitcnn,,9.52,6.04,13.02
+new,kp,SymDual-Net + trees,unitcnn,0.0,12.4,8.03,17.17
+new,kp,SymDual-Net + trees,unitcnn,1.0,6.9,2.51,11.86
+new,kp,SymDual-Net + trees,cnnbilstm,,6.41,4.08,9.08
+new,kp,SymDual-Net + trees,cnnbilstm,0.0,9.67,5.86,13.98
+new,kp,SymDual-Net + trees,cnnbilstm,1.0,2.62,-0.97,6.27
+new,kp,SymDual-Net + trees,gru,,9.94,6.6,13.32
+new,kp,SymDual-Net + trees,gru,0.0,14.47,8.62,20.62
+new,kp,SymDual-Net + trees,gru,1.0,5.96,1.67,10.55
+new,kp,SymDual-Net + trees,tf,,8.34,5.4,11.33
+new,kp,SymDual-Net + trees,tf,0.0,11.28,6.41,16.15
+new,kp,SymDual-Net + trees,tf,1.0,6.75,2.2,11.86
+new,kp,SymDual-Net + trees,MS-CNN-Transformer,,10.44,6.78,14.27
+new,kp,SymDual-Net + trees,MS-CNN-Transformer,0.0,6.9,1.19,13.51
+new,kp,SymDual-Net + trees,MS-CNN-Transformer,1.0,15.58,8.31,23.37
+new,kp,SymDual-Net + trees,SymDual-Net,,1.32,0.16,2.63
+new,kp,SymDual-Net + trees,SymDual-Net,0.0,2.11,0.25,4.24
+new,kp,SymDual-Net + trees,SymDual-Net,1.0,0.72,-0.66,2.03
+new,kp,SymDual-Net + trees,trees,,4.11,1.77,6.67
+new,kp,SymDual-Net + trees,trees,0.0,3.2,-1.03,7.88
+new,kp,SymDual-Net + trees,trees,1.0,4.41,0.89,8.85
+known,kp,SymDual-Net,fcn,,1.61,-0.52,3.69
+known,kp,SymDual-Net,fcn,0.0,2.94,-0.69,6.67
+known,kp,SymDual-Net,fcn,1.0,-0.28,-0.96,0.41
+known,kp,SymDual-Net single,fcn single,,1.23,-0.56,2.97
+known,kp,SymDual-Net single,fcn single,0.0,2.29,-0.94,5.37
+known,kp,SymDual-Net single,fcn single,1.0,-0.29,-1.09,0.45
+known,kp,SymDual-Net,unitcnn,,2.46,-0.13,5.4
+known,kp,SymDual-Net,unitcnn,0.0,4.53,0.39,9.2
+known,kp,SymDual-Net,unitcnn,1.0,-0.49,-1.41,0.21
+known,kp,SymDual-Net single,unitcnn single,,2.66,0.59,4.94
+known,kp,SymDual-Net single,unitcnn single,0.0,4.67,1.32,8.34
+known,kp,SymDual-Net single,unitcnn single,1.0,-0.4,-1.39,0.37
+known,kp,SymDual-Net,cnnbilstm,,1.91,-0.18,3.97
+known,kp,SymDual-Net,cnnbilstm,0.0,3.59,0.33,6.95
+known,kp,SymDual-Net,cnnbilstm,1.0,-0.21,-0.98,0.6
+known,kp,SymDual-Net single,cnnbilstm single,,1.67,-0.09,3.48
+known,kp,SymDual-Net single,cnnbilstm single,0.0,2.86,0.04,5.7
+known,kp,SymDual-Net single,cnnbilstm single,1.0,0.02,-0.88,0.86
+known,kp,SymDual-Net,gru,,1.42,-0.53,3.52
+known,kp,SymDual-Net,gru,0.0,2.58,-0.8,6.11
+known,kp,SymDual-Net,gru,1.0,-0.43,-1.36,0.5
+known,kp,SymDual-Net single,gru single,,2.0,0.39,3.6
+known,kp,SymDual-Net single,gru single,0.0,3.15,0.37,5.79
+known,kp,SymDual-Net single,gru single,1.0,-0.17,-1.21,0.81
+known,kp,SymDual-Net,tf,,2.07,-0.27,4.28
+known,kp,SymDual-Net,tf,0.0,3.82,-0.25,7.67
+known,kp,SymDual-Net,tf,1.0,-0.07,-0.76,0.87
+known,kp,SymDual-Net single,tf single,,2.71,1.09,4.3
+known,kp,SymDual-Net single,tf single,0.0,4.39,1.4,7.1
+known,kp,SymDual-Net single,tf single,1.0,0.43,-0.67,1.56
+known,kp,SymDual-Net,MS-CNN-Transformer,,-1.13,-3.47,0.93
+known,kp,SymDual-Net,MS-CNN-Transformer,0.0,-1.77,-5.51,1.56
+known,kp,SymDual-Net,MS-CNN-Transformer,1.0,-0.34,-1.85,1.17
+known,kp,SymDual-Net single,MS-CNN-Transformer single,,-0.23,-2.11,1.61
+known,kp,SymDual-Net single,MS-CNN-Transformer single,0.0,-0.56,-3.53,2.38
+known,kp,SymDual-Net single,MS-CNN-Transformer single,1.0,-0.13,-1.49,1.28
+known,kp,SymDual-Net + trees + MS-CNN-Transformer,MS-CNN-Transformer,,-0.26,-1.97,1.43
+known,kp,SymDual-Net + trees + MS-CNN-Transformer,MS-CNN-Transformer,0.0,-0.24,-2.97,2.35
+known,kp,SymDual-Net + trees + MS-CNN-Transformer,MS-CNN-Transformer,1.0,-0.41,-1.84,0.94

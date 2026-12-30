@@ -1,0 +1,12 @@
+{
+ "fixed_before_scoring": "2026-12-28",
+ "purpose": "three seeds (1, 2, 3) for every trained comparison",
+ "rules": [
+  "no recipe, split or model is changed; seeds 2 and 3 are added where missing",
+  "single-network tables: mean of the scores of the three seeds",
+  "difference between two arms: mean over seeds of the paired difference in pooled balanced accuracy; participant bootstrap resamples people, seeds fixed; Holm within each family of five",
+  "Wilcoxon check: accuracy per participant averaged over seeds",
+  "results replace the earlier ones whatever their direction"
+ ],
+ "disclosure": "seed 1 (and seed 2 for some) had been scored before; the test people are the same"
+}

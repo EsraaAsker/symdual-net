@@ -1,0 +1,18 @@
+{
+ "fixed_before_scoring": "2026-12-28",
+ "purpose": "four supplementary experiments with the unchanged SymDual-Net (sym+noctx+dual)",
+ "disclosure": "Test participants of all three datasets were scored before with the cold-start model. No setting below was chosen on test data and none will be changed after scoring.",
+ "normalisation": "ADAPTATION setting. +loo (primary, KneE-PAD, seeds 1-3): mean/SD per unit and channel from the other repetitions of the same person; +subjz: from all repetitions of the person (KneE-PAD, PHYTMO, GAITEX). Unlabelled. Training people standardised the same way. Compared with the cold-start runs of the same seeds.",
+ "transfer": "common inputs (common_build.py), one correct/incorrect task for all exercises, no exercise input. zs = train on all participants of the source, test on all of the target; standardisation with source statistics (strict) and with unlabelled target statistics. in = participant folds; single dataset against merged training (kp+gx primary, kp+ph secondary).",
+ "epochs": "kp, gx, kp+gx 40; anything with ph 20",
+ "w16": "16-dimensional linear bottleneck before the heads of both paths, KneE-PAD folds, seeds 1-3",
+ "probe": "multinomial logistic regression, standardised features, C=1, 5-fold by repetition (PHYTMO by series), on held-out people of each fold and on all people; representation = correctness-task embedding + distribution-path latent; also after PCA to 32 dimensions",
+ "xai": "occlusion to the training mean, by unit, signal and quarter of the repetition; outcome = balanced accuracy and recall of the error-type head on truly incorrect test repetitions, KneE-PAD squat and extension, GAITEX RD and RGS; seeds 1-3; participant bootstrap",
+ "statistics": "participant bootstrap, 2000 resamples, pooled over folds, mean of seeds",
+ "sha256": {
+  "scripts/tall4.py": "f58c29b4f69c23442dcf8dae2d5e6b2242e8efd2806c6171aec3bed4142a4e81",
+  "scripts/common_build.py": "ae06826c191ac08fcb6508d50a724134084c88ecfcbbc600c2b3c32961dd838d",
+  "data/cm.npz": "f1efb07696e7c4c621c8a86d8850e64407d1f13a0e82705c4eb32cd592383cef"
+ },
+ "deviation": "2026-12-28: the training job was stopped by its two-hour time limit. Seeds 1 and 2 were complete for +loo, +w16 and all transfer runs, seed 1 for +subjz. The analysis uses these seeds instead of the planned three. A preliminary scoring of seed 1 had been viewed to check the code; no setting was changed."
+}

@@ -1,0 +1,40 @@
+# SymDual-Net
+
+Code, participant partitions and result tables for a study of mirror-invariant assessment of knee rehabilitation exercises from wearable sensors on both legs. The network encodes both legs with one shared encoder after reflecting one of them across the sagittal plane, and averages over the exchange of the legs, so its output does not depend on which leg is the injured one.
+
+The three datasets are public and are not copied here. Please get them from their authors and follow their terms: [KneE-PAD](https://doi.org/10.5281/zenodo.12112951), [PHYTMO](https://doi.org/10.5281/zenodo.6319979) and [GAITEX](https://doi.org/10.5281/zenodo.15729056).
+
+The method is a research prototype. It is not a medical device.
+
+## Reproducing the study
+
+
+Python 3.13 with torch 2.16.0 (CPU), scikit-learn 1.10.0, scipy 1.18.1, numpy 2.5.5, pandas 3.1.2, matplotlib 3.11.2. Run every script from the folder that contains `scripts/` and `data/`; all paths are relative to it. The checksums in `FROZEN2.json` and `FROZEN3.json` belong to the script versions before the paths were made relative.
+
+| Step | Command | Output |
+|---|---|---|
+| 1. KneE-PAD input (256 samples per trial) | `trialcache.py`; `prep_nn.py` for the original network | `data/trial256.npy`, `data/o_*.npy` |
+| 2. Download PHYTMO and GAITEX members | `ext_get.py`, `ext_get2.py` | `ext/` |
+| 3. Build PHYTMO and GAITEX inputs | `ext_build.py ph`, `ext_build.py gx` | `data/ph.npz`, `data/gx.npz` |
+| 4. Train any network | `tall.py DATASET SPLIT CONFIG SEED [--epochs 20 for ph]` | `runs2/*.npz`, `runs2/*.pt` |
+| 5. Original network (MS-CNN-Transformer) | `base_train.py SPLIT SEED` | `runs/*__base__*` |
+| 6. Score the test sets (needs `FROZEN2.json`) | `eval5.py` | `out5/*.csv` |
+| 7. Settings of published GAITEX studies | `pubset.py` | console |
+| 8. Occlusion and leg exchange | `explain5.py DATASET SPLIT` | `out5/ex/*.csv` |
+| 9. Standardisation per person, 16-dimensional version, training across datasets | `tall4.py`, then `ana4.py norm`, `ana4.py xt`, `ana4.py cm` | `out4/*.csv` |
+| 10. Identity analysis | `probe4.py` | `out4/probe_*.csv` |
+| 11. Occlusion of the type-of-error output | `xai_type.py kp`, `xai_type.py gx` | `out4/xai_type.csv` |
+| 12. Post hoc values: trees against networks, two groups of patients, weight-transfer intervals, calibration by exercise | `posthoc7.py` | console |
+| 13. Figures of the article | `article_figures/schem.py`, `article_figures/figs.py`, `article_figures/type.py` | `figures/` |
+
+`CONFIG`: `sym+noctx+dual` is SymDual-Net. Ablations add `+noinv+noflip`, `+noshared`, `+noodd`, `+notilt`, `+noemg`, `+noimu`. Published families: `fcn`, `unitcnn`, `cnnbilstm`, `gru`, `tf`; `+mirror` trains them on both leg orders. `q12all.json` lists the runs added for seeds 2 and 3; the runs of seed 1 use the same configurations.
+`SPLIT`: KneE-PAD `subject_independent_fold0-4` (new people), `sd42-45` (known people); others `g0-4` (new people), `l0-18` (GAITEX, leave one person out), `r0-4` (GAITEX, folds share people).
+The PHYTMO fold assignment and the seeds are fixed inside `tall.py`.
+
+`eval5.py` and `audit5.py` compute every table twice with independent code; `seedrange5.py` compares all seeds.
+
+Trained weights and the predictions for each repetition are not part of this repository because of their size.
+
+## Licence
+
+The code is released under the MIT licence (see `LICENSE`). The licence covers the code only, not the datasets.
