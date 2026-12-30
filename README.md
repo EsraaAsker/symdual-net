@@ -21,7 +21,7 @@ Python 3.13 with torch 2.16.0 (CPU), scikit-learn 1.10.0, scipy 1.18.1, numpy 2.
 | 6. Score the test sets (needs `FROZEN2.json`) | `eval5.py` | `out5/*.csv` |
 | 7. Settings of published GAITEX studies | `pubset.py` | console |
 | 8. Occlusion and leg exchange | `explain5.py DATASET SPLIT` | `out5/ex/*.csv` |
-| 9. Standardisation per person, 16-dimensional version, training across datasets | `tall4.py`, then `ana4.py norm`, `ana4.py xt`, `ana4.py cm` | `out4/*.csv` |
+| 9. Standardisation per person, 16-dimensional version | `tall4.py`, then `ana4.py norm`, `ana4.py xt` | `out4/*.csv` |
 | 10. Identity analysis | `probe4.py` | `out4/probe_*.csv` |
 | 11. Occlusion of the type-of-error output | `xai_type.py kp`, `xai_type.py gx` | `out4/xai_type.csv` |
 | 12. Post hoc values: trees against networks, two groups of patients, weight-transfer intervals, calibration by exercise | `posthoc7.py` | console |
@@ -34,6 +34,26 @@ The PHYTMO fold assignment and the seeds are fixed inside `tall.py`.
 `eval5.py` and `audit5.py` compute every table twice with independent code; `seedrange5.py` compares all seeds.
 
 Trained weights and the predictions for each repetition are not part of this repository because of their size.
+
+## Added experiments
+
+The plan was written before the runs (`scripts/v5/PROTOCOL.md`); every departure from it is listed in `scripts/v5/DEVIATIONS.md`. Result tables are in `results_v5/`. Run the scripts from the main folder. Lists of training runs have the form `DATASET SPLIT CONFIG SEED`, one per line, for example `xargs -P4 -L1 python scripts/v5/tall5.py < results_v5/runs_patient_out.txt`.
+
+| Question | Scripts in `scripts/v5/` | Output in `results_v5/` |
+|---|---|---|
+| Trees on all three datasets | `trees5.py`, `treerows.py`, `treefold.py`, `e1.py` | `e1_trees.csv`, `tree_folds.csv`, `tree_rows.csv` |
+| Networks with equal inputs, both leg orders and tuning | `tall5.py ... --dev`, `select5.py`, `tall5.py`, `e2.py`, `rgroup.py` | `e2_*.csv`, `review_groups_strengthened.csv` |
+| Separate encoders with the invariance kept | `tall5.py`, `e3.py` | `e3_separate_invariant.csv` |
+| GAITEX without the forefoot unit | `gxexc.py`, `tall5.py`, `e4.py` | `e4_no_forefoot.csv` |
+| Sensor placement and missing units | `e5.py`, `e5s.py`, `fig5new.py` | `e5_*.csv` |
+| Published support vector machine for PHYTMO | `svm5.py` | `svm_phytmo.csv` |
+| One patient left out at a time | `tall5.py kp p1` to `p31`, `e7.py` | `e7_*.csv` |
+| Passing on uncertain repetitions | `e8.py`, `rtrees_wt.py` | `e8_referral.csv`, `review_trees_weight_transfer.csv` |
+| Training across datasets | `../common_build.py`, `tall6.py`, `ana6.py cm` | `transfer.csv`, `merge_boot.csv` |
+
+`check5.py` computes the main values again with separate code, and `inv5.py` tests the invariance of the trained networks.
+
+KneE-PAD stores the right leg first; PHYTMO and GAITEX store the left leg first. In the experiments within one dataset the order makes no difference to what is learned, because one fixed leg is reflected and the output is averaged over both orders. For training across datasets the left leg is placed first in all three (`data/cm2.npz`). An earlier run without this step is kept in `out4/transfer.csv` and `out4/merge_boot.csv` for the record and is not reported.
 
 ## Licence
 

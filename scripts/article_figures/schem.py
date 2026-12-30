@@ -2,7 +2,7 @@
 import sys;sys.path.insert(0,'scripts');import fig_schem as fs;from fig_schem import *;import numpy as np,json;fs.OUT='figures/';save=fs.save;Y='#f2a600'
 # 1 preprocessing
 f,a=ax(7.2,3.3,14.4,6.6)
-R=[('KneE-PAD sEMG',O_,'8 ch, 1259 Hz',[('Band-pass','20–450 Hz'),('Rectify, 10 Hz','log-envelope')]),('KneE-PAD IMU',B,'48 ch, 148 Hz',[('Low-pass','20 Hz'),('Reflect right leg','mediolateral axis x')]),('PHYTMO IMU',B,'24 ch, 100 Hz',[('Relative clock','low-pass, segment'),('Reflect right leg','mediolateral axis y')]),('GAITEX orientation',A,'9 segments, 100 Hz',[('Gravity and rate','low-pass 10 Hz'),('Reflect right leg','mediolateral axis z')])]
+R=[('KneE-PAD sEMG',O_,'8 ch, 1259 Hz',[('Band-pass','20–450 Hz'),('Rectify, 10 Hz','log-envelope')]),('KneE-PAD IMU',B,'48 ch, 148 Hz',[('Low-pass','20 Hz'),('Reflect left leg','mediolateral axis x')]),('PHYTMO IMU',B,'24 ch, 100 Hz',[('Relative clock','low-pass, segment'),('Reflect right leg','mediolateral axis y')]),('GAITEX orientation',A,'9 segments, 100 Hz',[('Gravity and rate','low-pass 10 Hz'),('Reflect right leg','mediolateral axis z')])]
 for i,(n,c,s,st) in enumerate(R):
     y=5.25-i*1.6;box(a,0,y,2.7,1.15,n,c,s);x=2.7
     for t,u in st:box(a,x+.5,y,2.5,1.15,t,c,u);ar(a,(x,y+.57),(x+.5,y+.57));x+=3

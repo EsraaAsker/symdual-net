@@ -1,6 +1,6 @@
 """Result figures of the three-dataset paper; reads out2/*.csv only."""
-import sys,os,glob,pickle;sys.path.insert(0,'./scripts');import numpy as np,pandas as pd;import fig_schem as fs;from fig_schem import mpl,plt,T,S
-RR=os.environ.get('RUNROOT','./');fs.OUT='./figures/';os.makedirs(fs.OUT,exist_ok=True);save=fs.save;O=RR+'out5/';BL,OR,AQ,GR='#257de0','#f47230','#00b894','#9a9a9a'
+import sys,os,glob,pickle;sys.path.insert(0,'scripts');import numpy as np,pandas as pd;import fig_schem as fs;from fig_schem import mpl,plt,T,S
+RR=os.environ.get('RUNROOT','./');fs.OUT='figures/';os.makedirs(fs.OUT,exist_ok=True);save=fs.save;O=RR+'out5/';BL,OR,AQ,GR='#257de0','#f47230','#00b894','#9a9a9a'
 def clean(a,g='y'):
     for s_ in('top','right'):a.spines[s_].set_visible(False)
     for s_ in('left','bottom'):a.spines[s_].set_color('#bdbdbd')
@@ -10,13 +10,14 @@ def ttl(a,t):
     t=_r.sub(r'^\((\w)\) ',r'\1   ',t);a.set_title(t,loc='left',fontsize=8.5,weight='bold',color=T)
 D=pd.read_csv(O+'all_metrics.csv')
 _a=D[D.table=='ablation'].copy();_a['arm']=_a.arm.str.replace(r' seed \d','',regex=True);D=pd.concat([D[D.table!='ablation'],_a.groupby(['table','ds','arm','split'],sort=False).mean(numeric_only=True).reset_index()],ignore_index=True)      # ablation: mean of three seeds per fold
+_t=pd.read_csv('results_v5/tree_folds.csv').assign(table='new',arm='trees');D=pd.concat([D[~((D.table=='new')&(D.arm=='trees'))],_t],ignore_index=True)      # trees: three fits averaged, all datasets
 NM=dict(fcn='FCN',unitcnn='Unit-wise CNN',cnnbilstm='CNN–BiLSTM',gru='GRU',tf='Transformer');DN=dict(kp='KneE-PAD (patients)',ph='PHYTMO',gx='GAITEX')
 f,x=plt.subplots(1,3,figsize=(7.2,3),gridspec_kw=dict(wspace=.12),sharey=True);NM2={'trees':'Trees'};L=['SymDual-Net + trees','SymDual-Net','trees','MS-CNN-Transformer']+list(NM)
 for q,(a,d) in enumerate(zip(x,('kp','ph','gx'))):
     lo=100
     for i,m in enumerate(L):
         v=D[(D.table=='new')&(D.ds==d)&(D.arm==m)].BA_all.values
-        if not len(v):a.text(.5,i,'KneE-PAD only' if a is x[1] else '',transform=a.get_yaxis_transform(),fontsize=6.5,color=S,ha='center',va='center');continue
+        if not len(v):a.text(.5,i,'KneE-PAD only' if a is not x[0] else '',transform=a.get_yaxis_transform(),fontsize=6.5,color=S,ha='center',va='center');continue
         c=BL if 'Sym' in m else GR;a.scatter(v,np.full(len(v),i),s=13,color=c,alpha=.5,lw=0,zorder=3);a.plot([v.mean()]*2,[i-.27,i+.27],color=c,lw=2.4,zorder=4,solid_capstyle='round');a.text(.995,i,f'{v.mean():.1f}',transform=a.get_yaxis_transform(),fontsize=7,color=T,va='center',ha='right');lo=min(lo,v.min())
     a.set_xlim(lo-2,100+(100-lo)*.28);a.set_xticks([v for v in range(60,101,10 if d=='kp' else 5) if v>lo-2]);clean(a,'x');ttl(a,f'({"abc"[q]}) {DN[d]}');a.set_yticks(range(len(L)),[{**NM,**NM2}.get(m,m) for m in L],fontsize=7.5)
 x[0].invert_yaxis();x[1].set_xlabel('Balanced accuracy, correct vs incorrect, unseen individuals (%)',color=S);f.subplots_adjust(wspace=.1);save(f,'fig5_main')
