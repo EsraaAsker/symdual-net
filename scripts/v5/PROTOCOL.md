@@ -1,6 +1,6 @@
-# Additional experiments for version 5: rationale and protocol
+# Additional experiments : rationale and protocol
 
-Written on 30 December 2026, before any of these runs was scored on test participants. The network, the partitions, the seeds (1, 2, 3), the schedule and the main metric (pooled balanced accuracy, BA, for correct versus incorrect) are those of version 4. No result below can change the design of SymDual-Net. Every arm that is run is reported, whatever its result. All of these analyses are secondary, because the test participants had been scored before.
+Written on 30 December 2026, before any of these runs was scored on test participants. The network, the partitions, the seeds (1, 2, 3), the schedule and the main metric (pooled balanced accuracy, BA, for correct versus incorrect) are those of the first analysis. No result below can change the design of SymDual-Net. Every arm that is run is reported, whatever its result. All of these analyses are secondary, because the test participants had been scored before.
 
 ## Experiments to run, in order of priority
 
@@ -36,7 +36,7 @@ Written on 30 December 2026, before any of these runs was scored on test partici
 - Strengthens: small losses and fewer inconsistent decisions than networks trained on both orders. Weakens: inconsistency similar to theirs; the exact guarantee then has little practical weight.
 
 ### E6. The published method for PHYTMO, repeated on our data
-- Weakness: a support vector machine is reported with 94 to 97% (squat) and 99 to 100% (knee) in unseen volunteers, above our 89.2 and 94.4%, and version 4 could not say why.
+- Weakness: a support vector machine is reported with 94 to 97% (squat) and 99 to 100% (knee) in unseen volunteers, above our 89.2 and 94.4%, and the first analysis could not say why.
 - Value: separates the influence of the unit of evaluation from that of the method.
 - Data and code: available. Windows of 3 s with 50% overlap, mean, standard deviation, maximum and minimum of 24 signals, one classifier per exercise and side, one volunteer left out. The published software settings are not given in full, so standardised features and default penalties are used (C = 1; linear, quadratic and Gaussian kernels). The same classifiers are then scored on our repetitions, and on our five folds.
 - Strengthens: the gap is explained by the unit of evaluation. Weakens: the support vector machine is better on identical repetitions and folds; this is then stated.

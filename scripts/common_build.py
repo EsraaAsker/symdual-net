@@ -10,5 +10,8 @@ for d,(n,x,T,s,e,c) in enumerate([('kp',A,k[:,3]/148.148,k[:,0],k[:,1]//3,k[:,1]
     m=np.array(M[n],'f8');assert np.isclose(np.linalg.det(m),1);z=np.stack(Parallel(4)(delayed(one)(a,t,m,np.pi/180 if n=='kp' else 1) for a,t in zip(x,T)));X.append(z);K.append(np.c_[np.full(len(z),d),s,e,c,T,np.arange(len(z))])
     for j in range(2):print(n,j,'e0 start L',np.median(z[e==0][:,0,j,:3,:15].mean(-1),0).round(2),'mid',np.median(z[e==0][:,0,j,:3,115:140].mean(-1),0).round(2),'e1 mid',np.median(z[e==1][:,0,j,:3,115:140].mean(-1),0).round(2),'rate sd',z[:,0,j,3:].std((0,2)).round(2))
 X=np.concatenate(X);K=np.concatenate(K);np.savez(D+'cm.npz',X=X,K=K)
-# KneE-PAD stores the right leg first, PHYTMO and GAITEX the left leg. cm2.npz has the left leg first in all three; the reported transfer results use it.
+# KneE-PAD stores the right leg first, PHYTMO and GAITEX the left leg. cm2.npz has the left leg first in all three.
 m=K[:,0]==0;X=X.copy();X[m]=X[m][:,::-1];np.savez(D+'cm2.npz',X=X,K=K);print(X.shape)
+# GAITEX supplies gravity (down); an accelerometer at rest reads up. This needs a change of sign, but the matrix above is a rotation, which gives a mirror image.
+# cm3.npz has the three affected channels of GAITEX with the opposite sign. The reported transfer results use it.
+m=K[:,0]==2;X=X.copy();X[m]*=np.array([1,1,-1,-1,-1,1],'f4')[:,None];np.savez(D+'cm3.npz',X=X,K=K)

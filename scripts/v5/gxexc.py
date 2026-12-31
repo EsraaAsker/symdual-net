@@ -1,4 +1,4 @@
-"""Exchanged-order predictions of the version 4 GAITEX networks (stored weights, no training) -> runs5/exc_gx_*.npz"""
+"""Exchanged-order predictions of the trained GAITEX networks (stored weights, no training) -> runs5/exc_gx_*.npz"""
 import sys;sp=sys.argv[1];sys.argv=['x','gx',sp,'te'];src=open('scripts/explain5.py').read();exec(src[:src.index('O=[];E=[];u=ds==')])
 for c in('sym+noctx+dual','fcn','unitcnn','cnnbilstm','gru','tf'):
     for sd in(1,2,3):

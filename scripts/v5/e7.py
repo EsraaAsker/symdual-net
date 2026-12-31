@@ -1,4 +1,4 @@
-"""E7 one patient left out at a time, SymDual-Net and trees, against the five folds of version 4."""
+"""E7 one patient left out at a time, SymDual-Net and trees, against the five participant folds."""
 from ev import *;import pandas as pd;pd.set_option('display.width',250);pd.set_option('display.max_columns',40)
 SD=(1,2,3);R=W+'runs2/';O=[];mc=lambda A:0
 for kind in('single','averaged','squat','extension','gait'):

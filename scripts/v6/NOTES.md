@@ -1,0 +1,6 @@
+# Notes on the last analyses
+Settings, partitions and seeds are those of the earlier runs. These notes were written before the new scores were seen.
+- Transfer between datasets: GAITEX supplies the direction of gravity (down), the other datasets an accelerometer signal (up at rest). The common frame had corrected this by a rotation, so GAITEX entered as a mirror image. It needs a change of sign (`common_build.py`, `cm3.npz`). The 39 networks trained on GAITEX in these experiments were trained again. For 9 networks trained without GAITEX the stored weights were used and the predictions calculated again. Runs on KneE-PAD and PHYTMO, together or alone, do not change. The new values replace the old ones whatever they show. `results_v5/transfer.csv` and `results_v5/merge_boot.csv` are kept for the record.
+- Temporal path alone against the strengthened networks (`e9.py`), from stored predictions, because the output of SymDual-Net averages two paths. Same bootstrap as before.
+- Strengthened networks, averaged over both leg orders, under simulated placement error on KneE-PAD (`e10.py`, `e10s.py`): prediction only, same rotations as before.
+- Calibration of the five comparison networks on KneE-PAD (`calibration_kp.py`), from stored predictions, same bins as for the other datasets.

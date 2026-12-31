@@ -33,7 +33,7 @@ The PHYTMO fold assignment and the seeds are fixed inside `tall.py`.
 
 `eval5.py` and `audit5.py` compute every table twice with independent code; `seedrange5.py` compares all seeds.
 
-Trained weights and the predictions for each repetition are not part of this repository because of their size.
+`results_v6/predictions.csv.gz` holds the error score of every network of the main comparisons for every tested repetition (columns: dataset, model, seed, repetition, participant, exercise, execution, score; 0.5 is the threshold). The tables and intervals of the main comparisons can be calculated from it without training. Trained weights are not part of this repository because of their size.
 
 ## Added experiments
 
@@ -50,11 +50,23 @@ The plan was written before the runs (`scripts/v5/PROTOCOL.md`); every departure
 | Published support vector machine for PHYTMO | `svm5.py` | `svm_phytmo.csv` |
 | One patient left out at a time | `tall5.py kp p1` to `p31`, `e7.py` | `e7_*.csv` |
 | Passing on uncertain repetitions | `e8.py`, `rtrees_wt.py` | `e8_referral.csv`, `review_trees_weight_transfer.csv` |
-| Training across datasets | `../common_build.py`, `tall6.py`, `ana6.py cm` | `transfer.csv`, `merge_boot.csv` |
+| Training across datasets (replaced, see below) | `../common_build.py`, `tall6.py`, `ana6.py cm` | `transfer.csv`, `merge_boot.csv` |
 
 `check5.py` and `check6.py` compute the main values again with separate code, and `inv5.py` tests the invariance of the trained networks.
 
-KneE-PAD stores the right leg first; PHYTMO and GAITEX store the left leg first. In the experiments within one dataset the order makes no difference to what is learned, because one fixed leg is reflected and the output is averaged over both orders. For training across datasets the left leg is placed first in all three (`data/cm2.npz`). An earlier run without this step is kept in `out4/transfer.csv` and `out4/merge_boot.csv` for the record and is not reported.
+### Last analyses
+
+Scripts in `scripts/v6/`, results in `results_v6/`, notes in `scripts/v6/NOTES.md`.
+
+| Question | Scripts | Output |
+|---|---|---|
+| Training across datasets, reported values | `../common_build.py`, `tall8.py`, `ana8.py cm` | `transfer.csv`, `merge_boot.csv` |
+| First path alone against the strengthened networks | `e9.py` | `e9_temporal_path.csv` |
+| Strengthened networks under placement error | `e10.py SPLIT`, `e10s.py` | `e10_placement.csv` |
+
+### Common sensor frame
+
+KneE-PAD stores the right leg first; PHYTMO and GAITEX store the left leg first. GAITEX supplies gravity, the other two an accelerometer signal, which has the opposite sign at rest. Within one dataset neither makes a difference. For training across datasets, `common_build.py` places the left leg first and changes the sign (`data/cm3.npz`). Two earlier runs, without the first or without the second correction, are kept for the record in `out4/` and `results_v5/` and are not reported.
 
 ## Licence
 
